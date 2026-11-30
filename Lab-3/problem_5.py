@@ -1,27 +1,16 @@
-# Lab 03 - Problem 5: Convert a student's marks into a grade (AIUB grading system)
+# Lab 03 - Problem 5: Print Fibonacci numbers below a given user input N
 
 try:
-    marks = float(input("Enter marks: "))
-
-    if marks < 0 or marks > 100:
-        print("Invalid marks! Marks must be between 0 and 100.")
-    elif marks >= 90:
-        print("Grade: A+")
-    elif marks >= 85:
-        print("Grade: A")
-    elif marks >= 80:
-        print("Grade: B+")
-    elif marks >= 75:
-        print("Grade: B")
-    elif marks >= 70:
-        print("Grade: C+")
-    elif marks >= 65:
-        print("Grade: C")
-    elif marks >= 60:
-        print("Grade: D+")
-    elif marks >= 50:
-        print("Grade: D")
+    n = int(input("Enter an upper limit N: "))
+    if n <= 0:
+        print("Please enter a positive integer greater than 0.")
     else:
-        print("Grade: F")
+        print(f"Fibonacci numbers below {n}:")
+        a, b = 0, 1
+        fib_series = []
+        while a < n:
+            fib_series.append(a)
+            a, b = b, a + b
+        print(", ".join(map(str, fib_series)))
 except ValueError:
-    print("Invalid input. Please enter a valid numerical value.")
+    print("Invalid input! Please enter a valid integer.")

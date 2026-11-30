@@ -1,4 +1,4 @@
-# Lab 02 - Exercise 1: Python Basics, Variables, and User Input
+# Lab 01 - Exercise 1: Python Basics, Variables, and User Input
 # Demonstrates basic input, variable assignment, type checking, and formatted output
 
 name = input("Enter your name: ")

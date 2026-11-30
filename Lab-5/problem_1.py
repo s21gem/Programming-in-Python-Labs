@@ -1,63 +1,72 @@
-# Lab 05 - Exercise 1: Campus Resource Tracker
-# Topics: Functions, Lists, Iteration, and Edge-Case Handling
+# Lab 05 - Problem 1: BankAccount class
+# Topics: Classes, Objects, Attributes, Methods, Constructor (__init__), Input Validation
 
-def display_resources(resources):
-    """Display all resources in a formatted table."""
-    if not resources:
-        print("Resource list is currently empty.\n")
-        return
-
-    print(f"{'ID':<6} {'Name':<15} {'Category':<15} {'Quantity':<10}")
-    print("-" * 50)
-    for res in resources:
-        res_id, name, category, qty = res
-        print(f"{res_id:<6} {name:<15} {category:<15} {qty:<10}")
-    print()
+from datetime import date
 
 
-def search_by_category(resources, category):
-    """Display all resources belonging to a given category."""
-    print(f"--- Search Results for Category: '{category}' ---")
-    matches = [r for r in resources if r[2].lower() == category.lower()]
-    if matches:
-        display_resources(matches)
-    else:
-        print(f"No resources found matching category '{category}'.\n")
+class BankAccount:
+    def __init__(self, account_number, customer_name, balance=0.0, date_of_opening=None):
+        if balance < 0:
+            raise ValueError("Opening balance cannot be negative.")
+        self.account_number = account_number
+        self.customer_name = customer_name
+        self.balance = float(balance)
+        self.date_of_opening = date_of_opening or date.today().isoformat()
 
+    def deposit(self, amount):
+        """Add money to the account. Returns True if the deposit was accepted."""
+        if not isinstance(amount, (int, float)) or amount <= 0:
+            print(f"Deposit rejected: {amount!r} is not a valid amount (must be a positive number).")
+            return False
+        self.balance += amount
+        print(f"Deposited {amount:.2f}. New balance: {self.balance:.2f}")
+        return True
 
-def find_unavailable(resources):
-    """Identify resources whose available quantity is zero."""
-    print("--- Unavailable Resources (Quantity == 0) ---")
-    unavailable = [r for r in resources if r[3] == 0]
-    if unavailable:
-        display_resources(unavailable)
-    else:
-        print("All resources are currently in stock.\n")
+    def withdraw(self, amount):
+        """Take money out of the account. Returns True if the withdrawal was accepted."""
+        if not isinstance(amount, (int, float)) or amount <= 0:
+            print(f"Withdrawal rejected: {amount!r} is not a valid amount (must be a positive number).")
+            return False
+        if amount > self.balance:
+            print(f"Withdrawal rejected: {amount:.2f} exceeds the available balance of {self.balance:.2f}.")
+            return False
+        self.balance -= amount
+        print(f"Withdrew {amount:.2f}. New balance: {self.balance:.2f}")
+        return True
 
+    def check_balance(self):
+        """Return the current balance."""
+        return self.balance
 
-# Sample data provided in the manual
-resources = [
-    [101, "Laptop", "Electronics", 8],
-    [102, "Projector", "Electronics", 0],
-    [103, "Whiteboard", "Classroom", 5],
-    [104, "Microphone", "Audio", 3],
-    [105, "Camera", "Electronics", 2]
-]
+    def show_info(self):
+        print(f"Account No : {self.account_number}")
+        print(f"Customer   : {self.customer_name}")
+        print(f"Opened on  : {self.date_of_opening}")
+        print(f"Balance    : {self.balance:.2f}")
+
 
 if __name__ == "__main__":
-    print("=== All Available Resources ===")
-    display_resources(resources)
+    account = BankAccount("AIUB-1001", "Musa Abdullah", 5000, "2026-10-01")
+    print("=== Account Details ===")
+    account.show_info()
 
-    print("=== Filter by Category: Electronics ===")
-    search_by_category(resources, "Electronics")
+    print("\n=== Valid Transactions ===")
+    account.deposit(1500)
+    account.withdraw(2000)
+    print("Current balance:", f"{account.check_balance():.2f}")
 
-    print("=== Filter Unavailable Resources ===")
-    find_unavailable(resources)
+    print("\n=== Invalid Transactions ===")
+    account.deposit(-500)          # negative amount
+    account.deposit(0)             # zero amount
+    account.deposit("abc")         # not a number
+    account.withdraw(10000)        # more than the balance
+    account.withdraw(-100)         # negative amount
 
-    # Testing & Debugging Cases
-    print("=== Testing Edge Cases ===")
-    print("Test 1: Empty resource list")
-    display_resources([])
+    print("\n=== Final Account State ===")
+    account.show_info()
 
-    print("Test 2: Non-existent category")
-    search_by_category(resources, "Furniture")
+    print("\n=== Invalid Opening Balance ===")
+    try:
+        BankAccount("AIUB-1002", "Test User", -100)
+    except ValueError as error:
+        print("Account not created:", error)

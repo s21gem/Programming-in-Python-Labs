@@ -1,72 +1,35 @@
-# Lab 05 - Exercise 2: Student Marks Investigator
-# Topics: Functions, Lists, Aggregation, Performance Classification, and Validation
-
-def calculate_average(marks):
-    """
-    Calculate and return average of assessment marks.
-    Validates marks to ensure they are within [0, 100].
-    Returns None if marks are empty or contain invalid values.
-    """
-    if not marks:
-        return None
-    for m in marks:
-        if not (0 <= m <= 100):
-            return None
-    return sum(marks) / len(marks)
+# Lab 05 - Problem 2: Bus class that inherits from Vehicle
+# Topics: Inheritance, Method Overriding, super()
 
 
-def classify_performance(average):
-    """
-    Classify student performance based on the university rubric:
-    - Average >= 80: Excellent
-    - Average >= 70: Good
-    - Average >= 60: Satisfactory
-    - Average < 60:  Needs Improvement
-    """
-    if average is None:
-        return "Invalid / Incomplete"
-    if average >= 80:
-        return "Excellent"
-    elif average >= 70:
-        return "Good"
-    elif average >= 60:
-        return "Satisfactory"
-    else:
-        return "Needs Improvement"
+class Vehicle:
+    def __init__(self, name, seating_capacity):
+        self.name = name
+        self.seating_capacity = seating_capacity
+
+    def fare(self):
+        """Base fare: seating capacity x 100."""
+        return self.seating_capacity * 100
 
 
-def display_report(students):
-    """Display student ID, name, marks, average, and performance category."""
-    print(f"{'ID':<6} {'Name':<12} {'Marks':<18} {'Average':<10} {'Performance':<18}")
-    print("-" * 68)
-    for student in students:
-        s_id, name, marks = student
-        avg = calculate_average(marks)
-        category = classify_performance(avg)
-        avg_str = f"{avg:.2f}" if avg is not None else "N/A"
-        print(f"{s_id:<6} {name:<12} {str(marks):<18} {avg_str:<10} {category:<18}")
-    print()
+class Bus(Vehicle):
+    MAINTENANCE_CHARGE = 0.10  # 10% added to the base fare
 
+    def fare(self):
+        """Bus fare: the parent's base fare plus a 10% maintenance charge."""
+        base_fare = super().fare()
+        return base_fare + base_fare * self.MAINTENANCE_CHARGE
 
-# Sample data from Lab Manual
-students = [
-    [201, "Amina", [78, 85, 90]],
-    [202, "Rahim", [65, 70, 68]],
-    [203, "Nadia", [92, 88, 95]],
-    [204, "Hasan", [55, 60, 65]],
-    [205, "Tania", [80, 80, 80]]
-]
-
-# Additional test cases for validation & edge-case debugging
-test_cases = [
-    [206, "Farhan", [105, 80, 75]],  # Invalid mark (>100)
-    [207, "Sadia", []],               # No marks recorded
-    [208, "Kamal", [70, 70, 70]]      # Tied average / exact boundary
-]
 
 if __name__ == "__main__":
-    print("=== Student Assessment Report ===")
-    display_report(students)
+    car = Vehicle("Private Car", 4)
+    bus = Bus("AIUB Bus", 40)
 
-    print("=== Testing Debugging Cases (Invalid & Edge Cases) ===")
-    display_report(test_cases)
+    print(f"{'Vehicle':<12} {'Seats':<6} {'Base fare':<10} {'Final fare':<10}")
+    print("-" * 42)
+    for v in (car, bus):
+        base = Vehicle.fare(v)
+        print(f"{v.name:<12} {v.seating_capacity:<6} {base:<10.2f} {v.fare():<10.2f}")
+
+    print(f"\nBus fare check: 40 x 100 = 4000, plus 10% = {bus.fare():.2f}")
+    print("Bus is a Vehicle:", isinstance(bus, Vehicle))

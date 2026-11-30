@@ -1,11 +1,14 @@
-# Lab 03 - Problem 2: Compute distance between two points
-import math
+# Lab 03 - Problem 2: Countdown from a user input number to zero using a while loop
 
-x1 = float(input("Enter x1: "))
-y1 = float(input("Enter y1: "))
-x2 = float(input("Enter x2: "))
-y2 = float(input("Enter y2: "))
-
-distance = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
-
-print("Distance =", distance)
+try:
+    num = int(input("Enter a starting number for countdown: "))
+    if num < 0:
+        print("Please enter a non-negative integer.")
+    else:
+        print(f"Countdown from {num} to 0:")
+        while num >= 0:
+            print(num)
+            num -= 1
+        print("Done!")
+except ValueError:
+    print("Invalid input! Please enter a valid integer.")

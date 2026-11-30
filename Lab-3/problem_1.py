@@ -1,13 +1,7 @@
-# Lab 03 - Problem 1: Swap the values of two variables
+# Lab 03 - Problem 1: Loop over a sequence using a for loop
 
-a = input("Enter value for a: ")
-b = input("Enter value for b: ")
+fruits = ["apple", "banana", "cherry", "mango", "orange"]
 
-print("Before swapping: a =", a, ", b =", b)
-
-# Swapping using a temporary variable
-temp = a
-a = b
-b = temp
-
-print("After swapping:  a =", a, ", b =", b)
+print("Iterating over a list of items using a for loop:")
+for index, fruit in enumerate(fruits, start=1):
+    print(f"{index}. {fruit}")

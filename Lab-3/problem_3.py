@@ -1,8 +1,10 @@
-# Lab 03 - Problem 3: Check whether a number is even or odd
+# Lab 03 - Problem 3: Find the exponentiation of a number (base^exponent)
 
-number = int(input("Enter an integer: "))
+try:
+    base = float(input("Enter base: "))
+    exponent = int(input("Enter exponent: "))
 
-if number % 2 == 0:
-    print("even")
-else:
-    print("odd")
+    result = base ** exponent
+    print(f"{base} to the power of {exponent} is: {result}")
+except ValueError:
+    print("Invalid input! Please enter numerical values.")
